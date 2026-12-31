@@ -5,6 +5,8 @@ extends SceneTree
 const LEVEL: PackedScene = preload("res://scenes/levels/level_01.tscn")
 const TOUCH_LEVEL: PackedScene = preload("res://scenes/levels/level_02.tscn")
 const PUSH_LEVEL: PackedScene = preload("res://scenes/levels/level_03.tscn")
+const SEESAW_LEVEL: PackedScene = preload("res://scenes/levels/level_04.tscn")
+const LID_LEVEL: PackedScene = preload("res://scenes/levels/level_05.tscn")
 
 # Drops onto the left side of the ball and pushes it off the platform.
 const SOLUTION: Array[Vector2] = [Vector2(455.0, 270.0), Vector2(495.0, 330.0)]
@@ -29,6 +31,8 @@ func _run() -> void:
 	await _test_level_is_solvable()
 	await _test_touch_level_is_solvable()
 	await _test_push_level_needs_a_heavy_shape()
+	await _test_seesaw_level_needs_a_heavy_shape()
+	await _test_lid_level_needs_timing()
 	await _test_unsolved_levels_stay_open()
 	await _test_no_draw_zone_cuts_line()
 	await _test_only_extending_strokes_count()
@@ -215,8 +219,9 @@ func _test_level_waits_without_input() -> void:
 
 
 ## Draws one stroke and returns the result, or null when the level stays unsolved.
-func _solve(scene: PackedScene, points: PackedVector2Array, seconds: float = 12.0) -> LevelResult:
+func _solve(scene: PackedScene, points: PackedVector2Array, seconds: float = 12.0, wait: float = 0.0) -> LevelResult:
 	var level: Level = await _new_level(scene)
+	await _seconds(wait)
 	var results: Array[LevelResult] = []
 	level.completed.connect(func(result: LevelResult) -> void: results.append(result))
 	if not points.is_empty():
@@ -251,8 +256,21 @@ func _test_push_level_needs_a_heavy_shape() -> void:
 	_check(await _solve(PUSH_LEVEL, _arc(Vector2(350.0, 150.0), 28.0, 0.0, TAU)) == null, "Level 3: ein leerer Ring ist zu leicht")
 
 
+func _test_seesaw_level_needs_a_heavy_shape() -> void:
+	var result: LevelResult = await _solve(SEESAW_LEVEL, _disc(Vector2(755.0, 200.0), 40.0))
+	_check(result != null and result.get_stars() == 3, "Level 4 ist mit drei Sternen lösbar")
+	_check(await _solve(SEESAW_LEVEL, _arc(Vector2(755.0, 200.0), 20.0, 0.0, TAU)) == null, "Level 4: eine leichte Form reicht nicht")
+
+
+func _test_lid_level_needs_timing() -> void:
+	var stroke: PackedVector2Array = PackedVector2Array([Vector2(840.0, 235.0), Vector2(800.0, 295.0)])
+	var result: LevelResult = await _solve(LID_LEVEL, stroke, 12.0, 2.5)
+	_check(result != null and result.get_stars() == 3, "Level 5 ist mit drei Sternen lösbar")
+	_check(await _solve(LID_LEVEL, stroke, 12.0, 0.5) == null, "Level 5: zur falschen Zeit versperrt der Deckel den Weg")
+
+
 func _test_unsolved_levels_stay_open() -> void:
-	for scene: PackedScene in [LEVEL, TOUCH_LEVEL, PUSH_LEVEL]:
+	for scene: PackedScene in [LEVEL, TOUCH_LEVEL, PUSH_LEVEL, SEESAW_LEVEL, LID_LEVEL]:
 		_check(await _solve(scene, PackedVector2Array(), 4.0) == null, "%s löst sich nicht von selbst" % scene.resource_path.get_file())
 
 
