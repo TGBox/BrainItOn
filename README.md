@@ -1,6 +1,6 @@
 # BrainItOn
 
-![Version](https://img.shields.io/badge/version-0.2.0-blue?style=flat)
+![Version](https://img.shields.io/badge/version-1.0.0-blue?style=flat)
 
 A Godot adaptation of the mobile game Brain it on!
 
@@ -40,7 +40,7 @@ godot --path .
 - **Malen:** linke Maustaste gedrückt halten; beim Loslassen wird die Linie zum Physikobjekt
 - **Ausfüllen:** über oder in eine gemalte Form malen; der Strich gehört dann dazu und macht sie schwerer
 - **Neustart:** `R`
-- **Nächstes Level:** `N`
+- **Nächstes Level:** `N`, sobald es freigeschaltet ist
 - **Pause:** `Esc`
 - **Vollbild ↔ Fenstermodus:** `F11` oder `Alt + Enter`
 
@@ -58,17 +58,22 @@ BrainItOn/
 │   ├── materials/                # Materialien & Shader (.gitkeep)
 │   └── sprites/                  # 2D-Texturen & Sprites (.gitkeep)
 ├── scenes/
-│   ├── main.tscn                 # Hauptszene mit HUD
+│   ├── main.tscn                 # Hauptszene: Menüs und Spiel
+│   ├── game_view.tscn            # Level mit HUD, Pause und Ergebnistafel
+│   ├── ui/                       # Hauptmenü, Levelauswahl und Theme
 │   ├── levels/                   # Ein Level pro Szene
 │   └── objects/                  # Ball, Kiste, Behälter und Berührungsziel
 ├── scripts/
-│   ├── ui/star_row.gd            # Sterne in der Ergebnisanzeige
-│   ├── main.gd                   # Level laden, Neustart, HUD
+│   ├── main.gd                   # Wechsel zwischen den Bildschirmen, Speichern
+│   ├── game_view.gd              # Level laden, HUD, Pause, Ergebnis
+│   ├── ui/                       # Hauptmenü, Levelauswahl, Sterne
 │   ├── core/
 │   │   ├── game_state.gd         # Entkoppelte Spiellogik (RefCounted)
 │   │   ├── game_manager.gd       # Zentrales Autoload (Pause, Punkte)
 │   │   ├── ink_grid.gd           # Bemalte Fläche für das Gewicht
 │   │   ├── level_result.gd       # Sternregeln
+│   │   ├── progress.gd           # Beste Sterne und Freischaltung
+│   │   ├── save_game.gd          # Spielstand lesen und schreiben
 │   │   ├── stroke_processor.gd   # Linien glätten und vereinfachen
 │   │   └── screen_mode_controller.gd # F11 / Alt+Enter Vollbild-Toggle
 │   └── gameplay/
@@ -83,6 +88,8 @@ BrainItOn/
 ├── tests/
 │   ├── run_tests.gd              # Headless-SceneTree-Testrunner
 │   ├── run_physics_tests.gd      # Physiktests mit simulierten Frames
+│   ├── run_flow_tests.gd         # Ablauf durch Menüs, Spiel und Spielstand
+│   ├── test_progress.gd          # Unit-Tests für Fortschritt und Spielstand
 │   ├── test_level_result.gd      # Unit-Tests für die Sternregeln
 │   ├── test_ink_grid.gd          # Unit-Tests für die bemalte Fläche
 │   ├── test_game_state.gd        # Unit-Tests für GameState
@@ -106,11 +113,20 @@ Jedes Level braucht die Knoten `Shapes` und `DrawController` sowie mindestens ei
 
 ---
 
+## 💾 Spielstand
+
+Die besten Sterne pro Level liegen in `user://progress.cfg`, unter Windows also in `%APPDATA%\Godot\app_userdata\BrainItOn\`. Zum Zurücksetzen die Datei löschen. Die Einträge heißen wie die Szenendateien der Level, umbenannte Level verlieren daher ihre Sterne.
+
+Es sind immer zwei ungelöste Level offen.
+
+---
+
 ## 🧪 Tests ausführen
 
 ```bash
 godot --headless --path . --script res://tests/run_tests.gd
 godot --headless --path . --fixed-fps 120 --script res://tests/run_physics_tests.gd
+godot --headless --path . --fixed-fps 120 --script res://tests/run_flow_tests.gd
 ```
 
 ---

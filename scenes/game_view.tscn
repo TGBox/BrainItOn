@@ -1,0 +1,132 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/game_view.gd" id="1_script"]
+[ext_resource type="Script" path="res://scripts/ui/star_row.gd" id="2_stars"]
+
+[node name="GameView" type="Node2D"]
+script = ExtResource("1_script")
+
+[node name="HUD" type="CanvasLayer" parent="."]
+
+[node name="MarginContainer" type="MarginContainer" parent="HUD"]
+anchors_preset = 10
+anchor_right = 1.0
+grow_horizontal = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 16
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HUD/MarginContainer"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="TaskLabel" type="Label" parent="HUD/MarginContainer/VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+
+[node name="StatsLabel" type="Label" parent="HUD/MarginContainer/VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+
+[node name="HelpLabel" type="Label" parent="HUD/MarginContainer/VBoxContainer"]
+modulate = Color(1, 1, 1, 0.7)
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+text = "Malen: linke Maustaste   Neustart: R   Pause: Esc   Vollbild: F11"
+
+[node name="PauseButton" type="Button" parent="HUD/MarginContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 0
+focus_mode = 0
+text = "Pause"
+
+[node name="PausePanel" type="PanelContainer" parent="HUD"]
+unique_name_in_owner = true
+visible = false
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.4
+anchor_right = 0.5
+anchor_bottom = 0.4
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HUD/PausePanel"]
+custom_minimum_size = Vector2(260, 0)
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="TitleLabel" type="Label" parent="HUD/PausePanel/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 36
+text = "Pause"
+horizontal_alignment = 1
+
+[node name="ResumeButton" type="Button" parent="HUD/PausePanel/VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Weiterspielen"
+
+[node name="RestartButton" type="Button" parent="HUD/PausePanel/VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Neustart"
+
+[node name="PauseSelectButton" type="Button" parent="HUD/PausePanel/VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Levelauswahl"
+
+[node name="ResultPanel" type="PanelContainer" parent="HUD"]
+unique_name_in_owner = true
+visible = false
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.4
+anchor_right = 0.5
+anchor_bottom = 0.4
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HUD/ResultPanel"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="TitleLabel" type="Label" parent="HUD/ResultPanel/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 36
+text = "Geschafft!"
+horizontal_alignment = 1
+
+[node name="StarRow" type="Control" parent="HUD/ResultPanel/VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+script = ExtResource("2_stars")
+
+[node name="DetailsLabel" type="Label" parent="HUD/ResultPanel/VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = ""
+horizontal_alignment = 1
+
+[node name="NextButton" type="Button" parent="HUD/ResultPanel/VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Nächstes Level"
+
+[node name="RetryButton" type="Button" parent="HUD/ResultPanel/VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Nochmal"
+
+[node name="ResultSelectButton" type="Button" parent="HUD/ResultPanel/VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Levelauswahl"

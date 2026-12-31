@@ -25,3 +25,6 @@ jobs:
 
       - name: Run physics tests
         run: godot --headless --path . --fixed-fps 120 --script res://tests/run_physics_tests.gd
+
+      - name: Run flow tests
+        run: godot --headless --path . --fixed-fps 120 --script res://tests/run_flow_tests.gd
