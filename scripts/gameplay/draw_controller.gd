@@ -11,8 +11,10 @@ const MAX_LENGTH: float = 10000.0
 const PROBE_SPACING: float = 4.0
 ## Points up to this deep inside an object are moved to its edge, deeper ones are dropped.
 const MAX_EDGE_SHIFT: float = 16.0
+## The pencil falls silent when the mouse rests this long.
+const STILL_SECONDS: float = 0.08
 const EDGE_GAP: float = 0.2
-const PREVIEW_COLOR: Color = Color(0.16, 0.2, 0.32, 0.5)
+const PREVIEW_COLOR: Color = Color(Sketch.INK, 0.5)
 
 var enabled: bool = true:
 	set(value):
@@ -23,6 +25,7 @@ var enabled: bool = true:
 var _points: PackedVector2Array = PackedVector2Array()
 var _length: float = 0.0
 var _is_drawing: bool = false
+var _still_seconds: float = 0.0
 var _preview: Line2D
 var _query: PhysicsShapeQueryParameters2D = PhysicsShapeQueryParameters2D.new()
 
@@ -37,9 +40,19 @@ func _ready() -> void:
 	add_child(_preview)
 
 
+func _process(delta: float) -> void:
+	_still_seconds += delta
+	SoundBoard.set_drawing(_is_drawing and _still_seconds < STILL_SECONDS)
+
+
+func _exit_tree() -> void:
+	SoundBoard.set_drawing(false)
+
+
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_PAUSED:
 		cancel_stroke()
+		SoundBoard.set_drawing(false)
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -69,6 +82,7 @@ func extend_stroke(point: Vector2) -> void:
 	var target: Vector2 = last + (_clamp_to_view(point) - last).limit_length(MAX_LENGTH - _length)
 	if target.is_equal_approx(last):
 		return
+	_still_seconds = 0.0
 	_length += last.distance_to(target)
 	_points.append(target)
 	_preview.points = _points

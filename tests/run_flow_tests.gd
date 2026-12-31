@@ -3,6 +3,7 @@ extends SceneTree
 ## Headless test of the way through menus, game and save file. Run with --fixed-fps 120.
 
 const SAVE_PATH: String = "user://test_flow.cfg"
+const SETTINGS_PATH: String = "user://test_settings.cfg"
 
 var _failed: int = 0
 var _passed: int = 0
@@ -14,6 +15,7 @@ func _initialize() -> void:
 
 func _run() -> void:
 	DirAccess.remove_absolute(SAVE_PATH)
+	DirAccess.remove_absolute(SETTINGS_PATH)
 	var main: Node = await _start_game()
 	var menu: Control = main.get_node("Menus/MainMenu") as Control
 	var select: Control = main.get_node("Menus/LevelSelect") as Control
@@ -34,6 +36,13 @@ func _run() -> void:
 	_check(elapsed == 0.0, "Zeit steht vor dem ersten Strich")
 
 	await _press_key(KEY_ESCAPE)
+	_press(game, "SettingsButton")
+	var settings: Control = main.get_node("Overlay/SettingsPanel") as Control
+	_check(settings.visible and paused, "Einstellungen öffnen sich in der Pause")
+	(settings.get_node("%MusicSlider") as HSlider).value = 0.25
+	_check(is_equal_approx(AudioServer.get_bus_volume_linear(AudioServer.get_bus_index(&"Music")), 0.25), "Regler ändert die Musiklautstärke")
+	await _press_key(KEY_ESCAPE)
+	_check(not settings.visible and paused, "Esc schließt nur die Einstellungen")
 	_press(game, "PauseSelectButton")
 	_check(not paused and select.visible and _get_level(game) == null, "Aus der Pause zur Levelauswahl")
 	await _press_key(KEY_ESCAPE)
@@ -57,7 +66,12 @@ func _run() -> void:
 	_press(main.get_node("Menus/MainMenu"), "LevelsButton")
 	grid = main.get_node("Menus/LevelSelect").get_node("%Grid")
 	_check(not _is_locked(grid, 2), "Fortschritt übersteht einen Neustart")
+	_check(grid.get_child_count() == 50, "Die Auswahl zeigt 50 Level")
+	var stored: GameSettings = GameSettings.new(SETTINGS_PATH)
+	stored.load_file()
+	_check(is_equal_approx(stored.music_volume, 0.25), "Einstellungen überstehen einen Neustart")
 	main.free()
+	DirAccess.remove_absolute(SETTINGS_PATH)
 	DirAccess.remove_absolute(SAVE_PATH)
 	print("Ergebnis: %d bestanden, %d fehlgeschlagen" % [_passed, _failed])
 	quit(0 if _failed == 0 else 1)
@@ -66,6 +80,7 @@ func _run() -> void:
 func _start_game() -> Node:
 	var main: Node = (load("res://scenes/main.tscn") as PackedScene).instantiate()
 	main.set("save_path", SAVE_PATH)
+	main.set("settings_path", SETTINGS_PATH)
 	root.add_child(main)
 	await process_frame
 	return main

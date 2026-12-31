@@ -1,0 +1,63 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/gameplay/block.gd" id="1_block"]
+[ext_resource type="PackedScene" path="res://scenes/objects/ball.tscn" id="2_ball"]
+[ext_resource type="PackedScene" path="res://scenes/objects/bucket.tscn" id="3_bucket"]
+[ext_resource type="Script" path="res://scripts/gameplay/level.gd" id="4_level"]
+[ext_resource type="Script" path="res://scripts/gameplay/draw_controller.gd" id="5_draw"]
+
+[node name="Level25" type="Node2D"]
+script = ExtResource("4_level")
+task_text = "Zwei Trampoline führen zum hohen Behälter."
+time_limit = 20.0
+max_shapes = 1
+
+[node name="Floor" type="StaticBody2D" parent="."]
+position = Vector2(640, 760)
+script = ExtResource("1_block")
+size = Vector2(1480, 160)
+
+[node name="WallLeft" type="StaticBody2D" parent="."]
+position = Vector2(-50, 260)
+script = ExtResource("1_block")
+size = Vector2(100, 2000)
+
+[node name="WallRight" type="StaticBody2D" parent="."]
+position = Vector2(1330, 260)
+script = ExtResource("1_block")
+size = Vector2(100, 2000)
+
+[node name="Platform" type="StaticBody2D" parent="."]
+position = Vector2(170, 232)
+script = ExtResource("1_block")
+size = Vector2(240, 24)
+
+[node name="Ball" parent="." instance=ExtResource("2_ball")]
+position = Vector2(272, 198)
+
+[node name="Trampoline" type="StaticBody2D" parent="."]
+position = Vector2(390, 660)
+rotation = 0.1
+script = ExtResource("1_block")
+size = Vector2(150, 28)
+surface = 2
+
+[node name="Trampoline2" type="StaticBody2D" parent="."]
+position = Vector2(620, 660)
+rotation = 0.05
+script = ExtResource("1_block")
+size = Vector2(150, 28)
+surface = 2
+
+[node name="Platform2" type="StaticBody2D" parent="."]
+position = Vector2(850, 572)
+script = ExtResource("1_block")
+size = Vector2(170, 24)
+
+[node name="Bucket" parent="." instance=ExtResource("3_bucket")]
+position = Vector2(850, 560)
+
+[node name="Shapes" type="Node2D" parent="."]
+
+[node name="DrawController" type="Node2D" parent="."]
+script = ExtResource("5_draw")

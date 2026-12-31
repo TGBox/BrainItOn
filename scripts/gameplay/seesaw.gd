@@ -42,11 +42,11 @@ func _ready() -> void:
 
 
 func _draw() -> void:
-	draw_colored_polygon(PackedVector2Array([Vector2.ZERO, Vector2(PIVOT_SIZE, PIVOT_SIZE * 2.0), Vector2(-PIVOT_SIZE, PIVOT_SIZE * 2.0)]), color.darkened(0.3))
+	Sketch.draw_outlined_polygon(self, PackedVector2Array([Vector2.ZERO, Vector2(PIVOT_SIZE, PIVOT_SIZE * 2.0), Vector2(-PIVOT_SIZE, PIVOT_SIZE * 2.0)]), color.darkened(0.3))
 	if Engine.is_editor_hint():
 		draw_set_transform(Vector2.ZERO, -deg_to_rad(start_tilt_degrees))
 		for rect: Rect2 in _get_rects():
-			draw_rect(rect, color)
+			Sketch.draw_box(self, rect, color)
 
 
 func _get_rects() -> Array[Rect2]:
@@ -60,7 +60,6 @@ func _add_rect(rect: Rect2) -> void:
 	(collision.shape as RectangleShape2D).size = rect.size
 	collision.position = rect.get_center()
 	_plank.add_child(collision)
-	var visual: Polygon2D = Polygon2D.new()
-	visual.color = color
-	visual.polygon = PackedVector2Array([rect.position, Vector2(rect.end.x, rect.position.y), rect.end, Vector2(rect.position.x, rect.end.y)])
+	var visual: Node2D = Node2D.new()
+	visual.draw.connect(func() -> void: Sketch.draw_box(visual, rect, color))
 	_plank.add_child(visual)

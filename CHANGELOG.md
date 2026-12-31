@@ -1,8 +1,14 @@
 # Changelog
 
+## SemVer v1.3.0
+
+- 2026-12-31 (0f13d6d): feat: add 35 levels, notebook look, sound and settings
+
 ## SemVer v1.2.0
 
-- 2026-12-31 (df56ca1): feat: add ten more levels
+- 2026-12-31 (a558a9c): Merge pull request #6 from TGBox/feature/more-levels
+- 2026-12-31 (450ae2d): Merge pull request #5 from TGBox/feature/new-blocks
+- 2026-12-31 (6741b7e): feat: add ten more levels
 
 ## SemVer v1.1.0
 
@@ -10,6 +16,7 @@
 
 ## SemVer v1.0.0
 
+- 2026-12-31 (9d3b3e2): Merge pull request #4 from TGBox/feature/menu-and-progress
 - 2026-12-31 (4b87470): feat: add new levels, main menu and progress
 
 ## SemVer v0.2.0

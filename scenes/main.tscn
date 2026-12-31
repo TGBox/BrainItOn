@@ -1,4 +1,4 @@
-[gd_scene load_steps=20 format=3]
+[gd_scene load_steps=57 format=3]
 
 [ext_resource type="Script" path="res://scripts/main.gd" id="1_main"]
 [ext_resource type="PackedScene" path="res://scenes/levels/level_01.tscn" id="2_level"]
@@ -19,10 +19,60 @@
 [ext_resource type="PackedScene" path="res://scenes/levels/level_13.tscn" id="17_level"]
 [ext_resource type="PackedScene" path="res://scenes/levels/level_14.tscn" id="18_level"]
 [ext_resource type="PackedScene" path="res://scenes/levels/level_15.tscn" id="19_level"]
+[ext_resource type="PackedScene" path="res://scenes/levels/level_16.tscn" id="20_level"]
+[ext_resource type="PackedScene" path="res://scenes/levels/level_17.tscn" id="21_level"]
+[ext_resource type="PackedScene" path="res://scenes/levels/level_18.tscn" id="22_level"]
+[ext_resource type="PackedScene" path="res://scenes/levels/level_19.tscn" id="23_level"]
+[ext_resource type="PackedScene" path="res://scenes/levels/level_20.tscn" id="24_level"]
+[ext_resource type="PackedScene" path="res://scenes/levels/level_21.tscn" id="25_level"]
+[ext_resource type="PackedScene" path="res://scenes/levels/level_22.tscn" id="26_level"]
+[ext_resource type="PackedScene" path="res://scenes/levels/level_23.tscn" id="27_level"]
+[ext_resource type="PackedScene" path="res://scenes/levels/level_24.tscn" id="28_level"]
+[ext_resource type="PackedScene" path="res://scenes/levels/level_25.tscn" id="29_level"]
+[ext_resource type="PackedScene" path="res://scenes/levels/level_26.tscn" id="30_level"]
+[ext_resource type="PackedScene" path="res://scenes/levels/level_27.tscn" id="31_level"]
+[ext_resource type="PackedScene" path="res://scenes/levels/level_28.tscn" id="32_level"]
+[ext_resource type="PackedScene" path="res://scenes/levels/level_29.tscn" id="33_level"]
+[ext_resource type="PackedScene" path="res://scenes/levels/level_30.tscn" id="34_level"]
+[ext_resource type="PackedScene" path="res://scenes/levels/level_31.tscn" id="35_level"]
+[ext_resource type="PackedScene" path="res://scenes/levels/level_32.tscn" id="36_level"]
+[ext_resource type="PackedScene" path="res://scenes/levels/level_33.tscn" id="37_level"]
+[ext_resource type="PackedScene" path="res://scenes/levels/level_34.tscn" id="38_level"]
+[ext_resource type="PackedScene" path="res://scenes/levels/level_35.tscn" id="39_level"]
+[ext_resource type="PackedScene" path="res://scenes/levels/level_36.tscn" id="40_level"]
+[ext_resource type="PackedScene" path="res://scenes/levels/level_37.tscn" id="41_level"]
+[ext_resource type="PackedScene" path="res://scenes/levels/level_38.tscn" id="42_level"]
+[ext_resource type="PackedScene" path="res://scenes/levels/level_39.tscn" id="43_level"]
+[ext_resource type="PackedScene" path="res://scenes/levels/level_40.tscn" id="44_level"]
+[ext_resource type="PackedScene" path="res://scenes/levels/level_41.tscn" id="45_level"]
+[ext_resource type="PackedScene" path="res://scenes/levels/level_42.tscn" id="46_level"]
+[ext_resource type="PackedScene" path="res://scenes/levels/level_43.tscn" id="47_level"]
+[ext_resource type="PackedScene" path="res://scenes/levels/level_44.tscn" id="48_level"]
+[ext_resource type="PackedScene" path="res://scenes/levels/level_45.tscn" id="49_level"]
+[ext_resource type="PackedScene" path="res://scenes/levels/level_46.tscn" id="50_level"]
+[ext_resource type="PackedScene" path="res://scenes/levels/level_47.tscn" id="51_level"]
+[ext_resource type="PackedScene" path="res://scenes/levels/level_48.tscn" id="52_level"]
+[ext_resource type="PackedScene" path="res://scenes/levels/level_49.tscn" id="53_level"]
+[ext_resource type="PackedScene" path="res://scenes/levels/level_50.tscn" id="54_level"]
+[ext_resource type="Script" path="res://scripts/ui/paper.gd" id="paper"]
+[ext_resource type="PackedScene" path="res://scenes/ui/settings_panel.tscn" id="settings"]
 
 [node name="Main" type="Node"]
 script = ExtResource("1_main")
-levels = Array[PackedScene]([ExtResource("2_level"), ExtResource("3_level"), ExtResource("4_level"), ExtResource("8_level"), ExtResource("9_level"), ExtResource("10_level"), ExtResource("11_level"), ExtResource("12_level"), ExtResource("13_level"), ExtResource("14_level"), ExtResource("15_level"), ExtResource("16_level"), ExtResource("17_level"), ExtResource("18_level"), ExtResource("19_level")])
+levels = Array[PackedScene]([ExtResource("2_level"), ExtResource("3_level"), ExtResource("4_level"), ExtResource("8_level"), ExtResource("9_level"), ExtResource("10_level"), ExtResource("11_level"), ExtResource("12_level"), ExtResource("13_level"), ExtResource("14_level"), ExtResource("15_level"), ExtResource("16_level"), ExtResource("17_level"), ExtResource("18_level"), ExtResource("19_level"), ExtResource("20_level"), ExtResource("21_level"), ExtResource("22_level"), ExtResource("23_level"), ExtResource("24_level"), ExtResource("25_level"), ExtResource("26_level"), ExtResource("27_level"), ExtResource("28_level"), ExtResource("29_level"), ExtResource("30_level"), ExtResource("31_level"), ExtResource("32_level"), ExtResource("33_level"), ExtResource("34_level"), ExtResource("35_level"), ExtResource("36_level"), ExtResource("37_level"), ExtResource("38_level"), ExtResource("39_level"), ExtResource("40_level"), ExtResource("41_level"), ExtResource("42_level"), ExtResource("43_level"), ExtResource("44_level"), ExtResource("45_level"), ExtResource("46_level"), ExtResource("47_level"), ExtResource("48_level"), ExtResource("49_level"), ExtResource("50_level"), ExtResource("51_level"), ExtResource("52_level"), ExtResource("53_level"), ExtResource("54_level")])
+
+[node name="Background" type="CanvasLayer" parent="."]
+layer = -1
+
+[node name="Paper" type="Control" parent="Background"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("paper")
 
 [node name="GameView" parent="." instance=ExtResource("5_game")]
 
@@ -31,4 +81,10 @@ levels = Array[PackedScene]([ExtResource("2_level"), ExtResource("3_level"), Ext
 [node name="MainMenu" parent="Menus" instance=ExtResource("6_menu")]
 
 [node name="LevelSelect" parent="Menus" instance=ExtResource("7_select")]
+visible = false
+
+[node name="Overlay" type="CanvasLayer" parent="."]
+layer = 2
+
+[node name="SettingsPanel" parent="Overlay" instance=ExtResource("settings")]
 visible = false

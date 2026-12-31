@@ -1,0 +1,58 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/gameplay/block.gd" id="1_block"]
+[ext_resource type="PackedScene" path="res://scenes/objects/crate.tscn" id="2_crate"]
+[ext_resource type="PackedScene" path="res://scenes/objects/bucket.tscn" id="3_bucket"]
+[ext_resource type="Script" path="res://scripts/gameplay/no_draw_zone.gd" id="4_zone"]
+[ext_resource type="Script" path="res://scripts/gameplay/level.gd" id="5_level"]
+[ext_resource type="Script" path="res://scripts/gameplay/draw_controller.gd" id="6_draw"]
+
+[node name="Level17" type="Node2D"]
+script = ExtResource("5_level")
+task_text = "Schieb die Kiste über das Eis in den Behälter."
+time_limit = 20.0
+max_shapes = 1
+
+[node name="Floor" type="StaticBody2D" parent="."]
+position = Vector2(640, 760)
+script = ExtResource("1_block")
+size = Vector2(1480, 160)
+
+[node name="WallLeft" type="StaticBody2D" parent="."]
+position = Vector2(-50, 260)
+script = ExtResource("1_block")
+size = Vector2(100, 2000)
+
+[node name="WallRight" type="StaticBody2D" parent="."]
+position = Vector2(1330, 260)
+script = ExtResource("1_block")
+size = Vector2(100, 2000)
+
+[node name="Ice" type="StaticBody2D" parent="."]
+position = Vector2(400, 432)
+script = ExtResource("1_block")
+size = Vector2(440, 24)
+surface = 1
+
+[node name="Crate" parent="." instance=ExtResource("2_crate")]
+position = Vector2(320, 396)
+mass = 0.8
+size = Vector2(48, 48)
+
+[node name="Bucket" parent="." instance=ExtResource("3_bucket")]
+position = Vector2(700, 680)
+
+[node name="GoalZone" parent="Bucket" index="0" node_paths=PackedStringArray("target")]
+target = NodePath("../../Crate")
+
+[node name="NoDrawZone" type="Area2D" parent="."]
+position = Vector2(420, 260)
+script = ExtResource("4_zone")
+size = Vector2(260, 150)
+
+[node name="Shapes" type="Node2D" parent="."]
+
+[node name="DrawController" type="Node2D" parent="."]
+script = ExtResource("6_draw")
+
+[editable path="Bucket"]

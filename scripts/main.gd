@@ -4,6 +4,7 @@ extends Node
 
 @export var levels: Array[PackedScene] = []
 @export var save_path: String = SaveGame.DEFAULT_PATH
+@export var settings_path: String = GameSettings.DEFAULT_PATH
 
 var _progress: Progress
 var _save_game: SaveGame
@@ -11,6 +12,7 @@ var _level_index: int = 0
 
 @onready var _main_menu: MainMenu = $Menus/MainMenu
 @onready var _level_select: LevelSelect = $Menus/LevelSelect
+@onready var _settings_panel: SettingsPanel = $Overlay/SettingsPanel
 @onready var _game_view: GameView = $GameView
 
 
@@ -22,14 +24,24 @@ func _ready() -> void:
 	_save_game = SaveGame.new(save_path)
 	_save_game.load_into(_progress)
 
+	var settings: GameSettings = GameSettings.new(settings_path)
+	settings.load_file()
+	settings.apply_volume()
+	if settings.is_fullscreen:
+		ScreenModeController.set_fullscreen(true)
+	_settings_panel.setup(settings)
+
 	_main_menu.play_pressed.connect(_on_play_pressed)
 	_main_menu.levels_pressed.connect(_open_level_select)
+	_main_menu.settings_pressed.connect(_settings_panel.open)
 	_main_menu.quit_pressed.connect(get_tree().quit)
 	_level_select.level_selected.connect(_open_level)
 	_level_select.back_pressed.connect(_open_main_menu)
 	_game_view.level_completed.connect(_on_level_completed)
 	_game_view.next_requested.connect(_on_next_requested)
 	_game_view.select_requested.connect(_open_level_select)
+	_game_view.settings_requested.connect(_settings_panel.open)
+	_settings_panel.closed.connect(_on_settings_closed)
 	_open_main_menu()
 
 
@@ -52,6 +64,13 @@ func _open_level(index: int) -> void:
 	_main_menu.hide()
 	_level_select.hide()
 	_game_view.open(levels[index], index + 1)
+
+
+func _on_settings_closed() -> void:
+	if _main_menu.visible:
+		_main_menu.focus()
+	else:
+		_game_view.focus_pause_menu()
 
 
 func _on_play_pressed() -> void:
