@@ -1,6 +1,6 @@
 # BrainItOn
 
-![Version](https://img.shields.io/badge/version-1.1.0-blue?style=flat)
+![Version](https://img.shields.io/badge/version-1.2.0-blue?style=flat)
 
 A Godot adaptation of the mobile game Brain it on!
 

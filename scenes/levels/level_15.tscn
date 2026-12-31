@@ -1,0 +1,96 @@
+[gd_scene load_steps=12 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/objects/seesaw.tscn" id="1_seesaw"]
+[ext_resource type="PackedScene" path="res://scenes/objects/ball.tscn" id="2_ball"]
+[ext_resource type="Script" path="res://scripts/gameplay/block.gd" id="3_block"]
+[ext_resource type="PackedScene" path="res://scenes/objects/bucket.tscn" id="4_bucket"]
+[ext_resource type="PackedScene" path="res://scenes/objects/moving_platform.tscn" id="5_moving_platform"]
+[ext_resource type="PackedScene" path="res://scenes/objects/crate.tscn" id="6_crate"]
+[ext_resource type="Script" path="res://scripts/gameplay/goal_zone.gd" id="7_goal"]
+[ext_resource type="Script" path="res://scripts/gameplay/no_draw_zone.gd" id="8_zone"]
+[ext_resource type="Script" path="res://scripts/gameplay/level.gd" id="9_level"]
+[ext_resource type="Script" path="res://scripts/gameplay/draw_controller.gd" id="10_draw"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_goal1"]
+size = Vector2(60, 30)
+
+[node name="Level15" type="Node2D"]
+script = ExtResource("9_level")
+task_text = "Finale: Ball am Deckel vorbei in den Behälter und letzte Kiste umwerfen."
+time_limit = 30.0
+max_shapes = 2
+
+[node name="Floor" type="StaticBody2D" parent="."]
+position = Vector2(640, 760)
+script = ExtResource("3_block")
+size = Vector2(1480, 160)
+
+[node name="WallLeft" type="StaticBody2D" parent="."]
+position = Vector2(-50, 260)
+script = ExtResource("3_block")
+size = Vector2(100, 2000)
+
+[node name="WallRight" type="StaticBody2D" parent="."]
+position = Vector2(1330, 260)
+script = ExtResource("3_block")
+size = Vector2(100, 2000)
+
+[node name="Seesaw" parent="." instance=ExtResource("1_seesaw")]
+position = Vector2(300, 612)
+
+[node name="Ball" parent="." instance=ExtResource("2_ball")]
+position = Vector2(159, 628)
+
+[node name="Platform" type="StaticBody2D" parent="."]
+position = Vector2(600, 572)
+script = ExtResource("3_block")
+size = Vector2(170, 24)
+
+[node name="Bucket" parent="." instance=ExtResource("4_bucket")]
+position = Vector2(600, 560)
+
+[node name="MovingPlatform" parent="." instance=ExtResource("5_moving_platform")]
+position = Vector2(600, 430)
+size = Vector2(140, 20)
+travel = Vector2(200, 0)
+period = 5
+
+[node name="Crate" parent="." instance=ExtResource("6_crate")]
+position = Vector2(1160, 624)
+mass = 0.8
+size = Vector2(26, 112)
+
+[node name="Crate2" parent="." instance=ExtResource("6_crate")]
+position = Vector2(1075, 624)
+mass = 0.8
+size = Vector2(26, 112)
+
+[node name="Crate3" parent="." instance=ExtResource("6_crate")]
+position = Vector2(990, 624)
+mass = 0.8
+size = Vector2(26, 112)
+
+[node name="Crate4" parent="." instance=ExtResource("6_crate")]
+position = Vector2(905, 624)
+mass = 0.8
+size = Vector2(26, 112)
+
+[node name="GoalZone" type="Area2D" parent="." node_paths=PackedStringArray("target")]
+position = Vector2(905, 583)
+collision_layer = 0
+script = ExtResource("7_goal")
+mode = 1
+target = NodePath("../Crate4")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="GoalZone"]
+shape = SubResource("RectangleShape2D_goal1")
+
+[node name="NoDrawZone" type="Area2D" parent="."]
+position = Vector2(980, 480)
+script = ExtResource("8_zone")
+size = Vector2(250, 150)
+
+[node name="Shapes" type="Node2D" parent="."]
+
+[node name="DrawController" type="Node2D" parent="."]
+script = ExtResource("10_draw")

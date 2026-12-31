@@ -1,0 +1,71 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://scripts/gameplay/block.gd" id="1_block"]
+[ext_resource type="PackedScene" path="res://scenes/objects/crate.tscn" id="2_crate"]
+[ext_resource type="PackedScene" path="res://scenes/objects/ball.tscn" id="3_ball"]
+[ext_resource type="PackedScene" path="res://scenes/objects/bucket.tscn" id="4_bucket"]
+[ext_resource type="Script" path="res://scripts/gameplay/no_draw_zone.gd" id="5_zone"]
+[ext_resource type="Script" path="res://scripts/gameplay/level.gd" id="6_level"]
+[ext_resource type="Script" path="res://scripts/gameplay/draw_controller.gd" id="7_draw"]
+
+[node name="Level07" type="Node2D"]
+script = ExtResource("6_level")
+task_text = "Löse eine Kettenreaktion aus und triff den Behälter."
+time_limit = 20.0
+max_shapes = 1
+
+[node name="Floor" type="StaticBody2D" parent="."]
+position = Vector2(640, 760)
+script = ExtResource("1_block")
+size = Vector2(1480, 160)
+
+[node name="WallLeft" type="StaticBody2D" parent="."]
+position = Vector2(-50, 260)
+script = ExtResource("1_block")
+size = Vector2(100, 2000)
+
+[node name="WallRight" type="StaticBody2D" parent="."]
+position = Vector2(1330, 260)
+script = ExtResource("1_block")
+size = Vector2(100, 2000)
+
+[node name="Platform" type="StaticBody2D" parent="."]
+position = Vector2(360, 420)
+script = ExtResource("1_block")
+size = Vector2(480, 24)
+
+[node name="Crate" parent="." instance=ExtResource("2_crate")]
+position = Vector2(200, 362)
+mass = 0.8
+size = Vector2(22, 92)
+
+[node name="Crate2" parent="." instance=ExtResource("2_crate")]
+position = Vector2(280, 362)
+mass = 0.8
+size = Vector2(22, 92)
+
+[node name="Crate3" parent="." instance=ExtResource("2_crate")]
+position = Vector2(360, 362)
+mass = 0.8
+size = Vector2(22, 92)
+
+[node name="Crate4" parent="." instance=ExtResource("2_crate")]
+position = Vector2(440, 362)
+mass = 0.8
+size = Vector2(22, 92)
+
+[node name="Ball" parent="." instance=ExtResource("3_ball")]
+position = Vector2(560, 386)
+
+[node name="Bucket" parent="." instance=ExtResource("4_bucket")]
+position = Vector2(660, 680)
+
+[node name="NoDrawZone" type="Area2D" parent="."]
+position = Vector2(430, 230)
+script = ExtResource("5_zone")
+size = Vector2(340, 200)
+
+[node name="Shapes" type="Node2D" parent="."]
+
+[node name="DrawController" type="Node2D" parent="."]
+script = ExtResource("7_draw")
