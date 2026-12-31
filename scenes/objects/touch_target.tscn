@@ -1,0 +1,20 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/gameplay/block.gd" id="1_block"]
+[ext_resource type="Script" path="res://scripts/gameplay/goal_zone.gd" id="2_goal"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_touch"]
+size = Vector2(36, 126)
+
+[node name="TouchTarget" type="StaticBody2D"]
+script = ExtResource("1_block")
+size = Vector2(28, 120)
+color = Color(0.25, 0.55, 0.35, 1)
+
+[node name="GoalZone" type="Area2D" parent="."]
+collision_layer = 0
+script = ExtResource("2_goal")
+hold_seconds = 0.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="GoalZone"]
+shape = SubResource("RectangleShape2D_touch")

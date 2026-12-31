@@ -1,0 +1,11 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/gameplay/crate.gd" id="1_crate"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_crate"]
+friction = 0.5
+
+[node name="Crate" type="RigidBody2D"]
+mass = 1.5
+physics_material_override = SubResource("PhysicsMaterial_crate")
+script = ExtResource("1_crate")

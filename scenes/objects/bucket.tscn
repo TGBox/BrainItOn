@@ -10,6 +10,7 @@ size = Vector2(110, 60)
 
 [node name="GoalZone" type="Area2D" parent="."]
 position = Vector2(0, -46)
+collision_layer = 0
 script = ExtResource("2_goal")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="GoalZone"]

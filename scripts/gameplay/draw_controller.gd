@@ -3,7 +3,8 @@ extends Node2D
 
 ## Records a mouse stroke, shows a preview and reports the finished line.
 
-## A stroke that crosses a solid object arrives as several separate pieces.
+signal stroke_started
+## A stroke that crosses a solid object or a no-draw zone arrives as several separate pieces.
 signal stroke_finished(pieces: Array[PackedVector2Array])
 
 const MAX_LENGTH: float = 10000.0
@@ -30,6 +31,7 @@ func _ready() -> void:
 	var probe: CircleShape2D = CircleShape2D.new()
 	probe.radius = DrawnShape.LINE_RADIUS
 	_query.shape = probe
+	_query.collide_with_areas = true
 	_preview = DrawnShape.create_line(PackedVector2Array(), PREVIEW_COLOR)
 	_preview.z_index = 1
 	add_child(_preview)
@@ -57,6 +59,7 @@ func begin_stroke(point: Vector2) -> void:
 		return
 	_is_drawing = true
 	_points.append(_clamp_to_view(point))
+	stroke_started.emit()
 
 
 func extend_stroke(point: Vector2) -> void:
@@ -88,7 +91,7 @@ func cancel_stroke() -> void:
 		_preview.points = _points
 
 
-## Keeps the parts outside of solid objects; drawn shapes do not count as obstacles.
+## Keeps the parts outside of solid objects and no-draw zones; drawn shapes do not count as obstacles.
 func _split_at_objects(points: PackedVector2Array) -> Array[PackedVector2Array]:
 	var excluded: Array[RID] = []
 	for shape: Node in get_tree().get_nodes_in_group(DrawnShape.GROUP):
