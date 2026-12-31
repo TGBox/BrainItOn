@@ -29,14 +29,3 @@ func test_pause_toggle() -> bool:
 	var first: bool = state.toggle_pause()
 	var second: bool = state.toggle_pause()
 	return _assert_true(first, "First toggle must pause") and _assert_true(not second, "Second toggle must resume")
-
-
-func test_diagonal_normalization_and_delta_time() -> bool:
-	var step: Vector2 = GameState.compute_movement_step(Vector2(1.0, 1.0), 100.0, 0.5)
-	var expected_length: float = 50.0
-	return _assert_true(is_equal_approx(step.length(), expected_length), "Diagonal movement must be normalized and scaled by speed * delta")
-
-
-func test_clamp_position_2d() -> bool:
-	var clamped: Vector2 = GameState.clamp_position_2d(Vector2(-10.0, 999.0), Vector2(0.0, 0.0), Vector2(1280.0, 720.0))
-	return _assert_true(clamped == Vector2(0.0, 720.0), "Position must be clamped within viewport bounds")

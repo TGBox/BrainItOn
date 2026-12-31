@@ -4,6 +4,8 @@ extends SceneTree
 
 const TEST_SCRIPTS: Array[String] = [
 	"res://tests/test_game_state.gd",
+	"res://tests/test_stroke_processor.gd",
+	"res://tests/test_ink_grid.gd",
 ]
 
 
