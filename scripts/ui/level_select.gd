@@ -6,8 +6,9 @@ extends Control
 signal level_selected(index: int)
 signal back_pressed
 
-const BUTTON_SIZE: Vector2 = Vector2(150.0, 112.0)
-const STAR_RADIUS: float = 12.0
+const BUTTON_SIZE: Vector2 = Vector2(100.0, 88.0)
+const STAR_RADIUS: float = 9.0
+const LOCK_SIZE: Vector2 = Vector2(18.0, 22.0)
 
 @onready var _grid: GridContainer = %Grid
 @onready var _hint_label: Label = %HintLabel
@@ -45,6 +46,7 @@ func _create_button(index: int, is_unlocked: bool, stars: int) -> Button:
 
 	var box: VBoxContainer = VBoxContainer.new()
 	box.set_anchors_preset(Control.PRESET_FULL_RECT)
+	box.add_theme_constant_override("separation", 0)
 	box.alignment = BoxContainer.ALIGNMENT_CENTER
 	box.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	button.add_child(box)
@@ -52,7 +54,7 @@ func _create_button(index: int, is_unlocked: bool, stars: int) -> Button:
 	var number: Label = Label.new()
 	number.text = str(index + 1)
 	number.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	number.add_theme_font_size_override("font_size", 34)
+	number.add_theme_font_size_override("font_size", 32)
 	box.add_child(number)
 
 	if is_unlocked:
@@ -63,9 +65,16 @@ func _create_button(index: int, is_unlocked: bool, stars: int) -> Button:
 		box.add_child(row)
 	else:
 		number.modulate.a = 0.4
-		var locked: Label = Label.new()
-		locked.text = "gesperrt"
-		locked.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		locked.modulate.a = 0.6
-		box.add_child(locked)
+		var lock: Control = Control.new()
+		lock.custom_minimum_size = LOCK_SIZE
+		lock.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+		lock.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		lock.draw.connect(_draw_lock.bind(lock))
+		box.add_child(lock)
 	return button
+
+
+func _draw_lock(lock: Control) -> void:
+	var color: Color = Color(Sketch.INK, 0.4)
+	lock.draw_arc(Vector2(LOCK_SIZE.x / 2.0, 9.0), 6.0, PI, TAU, 12, color, 3.0, true)
+	lock.draw_rect(Rect2(0.0, 9.0, LOCK_SIZE.x, LOCK_SIZE.y - 9.0), color)

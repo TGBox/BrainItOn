@@ -11,21 +11,9 @@ const LID_LEVEL: PackedScene = preload("res://scenes/levels/level_05.tscn")
 # Drops onto the left side of the ball and pushes it off the platform.
 const SOLUTION: Array[Vector2] = [Vector2(455.0, 270.0), Vector2(495.0, 330.0)]
 
-const LEVEL_COUNT: int = 15
+const LevelSolutions: GDScript = preload("res://tests/level_solutions.gd")
+const LEVEL_COUNT: int = 50
 
-# Waiting time before drawing, then one filled disc (center x, center y, radius) or line per stroke.
-const LATER_SOLUTIONS: Dictionary[int, Array] = {
-	6: [0.2, Vector3(438.0, 367.0, 30.0)],
-	7: [0.2, Vector3(152.0, 126.0, 40.0)],
-	8: [0.2, Vector3(260.0, 146.0, 40.0)],
-	9: [2.47, Vector3(406.0, 184.0, 20.0)],
-	10: [0.2, [Vector2(305.0, 270.0), Vector2(345.0, 330.0)], [Vector2(975.0, 270.0), Vector2(935.0, 330.0)]],
-	11: [0.2, Vector3(290.0, 200.0, 30.0), Vector3(1178.0, 201.0, 40.0)],
-	12: [0.2, Vector3(155.0, 169.0, 30.0)],
-	13: [0.8, Vector3(353.0, 187.0, 40.0)],
-	14: [0.2, Vector3(443.0, 189.0, 50.0)],
-	15: [3.73, Vector3(419.0, 272.0, 40.0), Vector3(1144.0, 207.0, 50.0)],
-}
 
 var _failed: int = 0
 var _passed: int = 0
@@ -291,8 +279,8 @@ func _load_level_scene(number: int) -> PackedScene:
 
 
 func _test_later_levels_are_solvable() -> void:
-	for number: int in LATER_SOLUTIONS:
-		var solution: Array = LATER_SOLUTIONS[number]
+	for number: int in LevelSolutions.STROKES:
+		var solution: Array = LevelSolutions.STROKES[number]
 		var level: Level = await _new_level(_load_level_scene(number))
 		var results: Array[LevelResult] = []
 		level.completed.connect(func(result: LevelResult) -> void: results.append(result))
@@ -302,6 +290,7 @@ func _test_later_levels_are_solvable() -> void:
 				_draw(level, _disc(Vector2(stroke.x, stroke.y), stroke.z))
 			else:
 				_draw(level, PackedVector2Array(stroke))
+			await _seconds(0.5)
 		await _seconds(14.0)
 		var stars: int = results[0].get_stars() if results.size() == 1 else 0
 		_check(stars == LevelResult.MAX_STARS, "Level %d ist mit drei Sternen lösbar (%d)" % [number, stars])

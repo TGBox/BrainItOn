@@ -6,6 +6,7 @@ extends Node2D
 signal level_completed(result: LevelResult)
 signal next_requested
 signal select_requested
+signal settings_requested
 
 var _level: Level
 var _level_scene: PackedScene
@@ -19,6 +20,7 @@ var _number: int = 0
 @onready var _result_panel: Control = %ResultPanel
 @onready var _star_row: StarRow = %StarRow
 @onready var _details_label: Label = %DetailsLabel
+@onready var _confetti: Confetti = %Confetti
 @onready var _next_button: Button = %NextButton
 @onready var _retry_button: Button = %RetryButton
 
@@ -33,6 +35,7 @@ func _ready() -> void:
 	_retry_button.pressed.connect(restart)
 	_next_button.pressed.connect(next_requested.emit)
 	(%PauseSelectButton as Button).pressed.connect(select_requested.emit)
+	(%SettingsButton as Button).pressed.connect(settings_requested.emit)
 	(%ResultSelectButton as Button).pressed.connect(select_requested.emit)
 	close()
 
@@ -78,6 +81,11 @@ func close() -> void:
 	_hud.hide()
 
 
+func focus_pause_menu() -> void:
+	if _pause_panel.visible:
+		_resume_button.grab_focus()
+
+
 func show_next_button(is_available: bool) -> void:
 	_next_button.visible = is_available
 	(_next_button if is_available else _retry_button).grab_focus()
@@ -99,7 +107,9 @@ func _toggle_pause() -> void:
 
 
 func _on_level_completed(result: LevelResult) -> void:
-	_star_row.stars = result.get_stars()
+	SoundBoard.play(&"win")
+	_confetti.burst()
+	_star_row.play(result.get_stars())
 	_details_label.text = "Gelöst: ja\nZeit: %s (%s)\nFormen: %d (%s)" % [
 		_format_seconds(result.seconds), _describe(result.has_time_star, "höchstens %d s" % _level.time_limit),
 		result.shape_count, _describe(result.has_shape_star, "höchstens %d" % _level.max_shapes),

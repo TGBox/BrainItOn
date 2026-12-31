@@ -22,11 +22,7 @@ func _ready() -> void:
 
 
 func _draw() -> void:
-	var rect: Rect2 = Rect2(-size / 2.0, size)
-	var dark: Color = color.darkened(0.35)
-	draw_rect(rect, color)
-	draw_line(rect.position, rect.end, dark, 4.0, true)
-	draw_rect(rect.grow(-2.0), dark, false, 4.0)
+	Sketch.draw_crate(self, Rect2(-size / 2.0, size), color)
 
 
 func _refresh() -> void:

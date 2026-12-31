@@ -2,7 +2,7 @@
 class_name Ball
 extends RigidBody2D
 
-## Ball the player has to move; the stripe makes its rotation visible.
+## Ball the player has to move; the face makes its rotation visible.
 
 @export_range(8.0, 80.0) var radius: float = 22.0:
 	set(value):
@@ -22,8 +22,7 @@ func _ready() -> void:
 
 
 func _draw() -> void:
-	draw_circle(Vector2.ZERO, radius, color, true, -1.0, true)
-	draw_line(Vector2(-radius * 0.6, 0.0), Vector2(radius * 0.6, 0.0), Color.WHITE, 3.0, true)
+	Sketch.draw_ball(self, Vector2.ZERO, radius, color)
 
 
 func _refresh() -> void:

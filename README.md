@@ -1,6 +1,6 @@
 # BrainItOn
 
-![Version](https://img.shields.io/badge/version-1.2.0-blue?style=flat)
+![Version](https://img.shields.io/badge/version-1.3.0-blue?style=flat)
 
 A Godot adaptation of the mobile game Brain it on!
 
@@ -53,23 +53,25 @@ Der `ScreenModeController` merkt sich beim Wechsel in den Vollbildmodus automati
 ```text
 BrainItOn/
 ├── assets/
-│   ├── audio/                    # Soundeffekte & Musik (.gitkeep)
-│   ├── fonts/                    # Schriftarten (.gitkeep)
+│   ├── audio/                    # Soundeffekte & Musik (selbst erzeugt)
+│   ├── fonts/                    # Schrift Patrick Hand (Lizenz: OFL)
 │   ├── materials/                # Materialien & Shader (.gitkeep)
 │   └── sprites/                  # 2D-Texturen & Sprites (.gitkeep)
 ├── scenes/
 │   ├── main.tscn                 # Hauptszene: Menüs und Spiel
 │   ├── game_view.tscn            # Level mit HUD, Pause und Ergebnistafel
-│   ├── ui/                       # Hauptmenü, Levelauswahl und Theme
+│   ├── ui/                       # Hauptmenü, Levelauswahl, Einstellungen und Theme
 │   ├── levels/                   # Ein Level pro Szene
-│   └── objects/                  # Ball, Kiste, Behälter, Ziel, Wippe, bewegliche Plattform
+│   └── objects/                  # Ball, Kiste, Behälter, Ziel, Wippe, Plattform, Drehkreuz, Wind, Waage, Tor
 ├── scripts/
 │   ├── main.gd                   # Wechsel zwischen den Bildschirmen, Speichern
 │   ├── game_view.gd              # Level laden, HUD, Pause, Ergebnis
-│   ├── ui/                       # Hauptmenü, Levelauswahl, Sterne
+│   ├── ui/                       # Menüs, Sterne, Einstellungen, Papierhintergrund, Konfetti
 │   ├── core/
 │   │   ├── game_state.gd         # Entkoppelte Spiellogik (RefCounted)
 │   │   ├── game_manager.gd       # Zentrales Autoload (Pause, Punkte)
+│   │   ├── game_settings.gd      # Lautstärke und Vollbild speichern
+│   │   ├── sound_board.gd        # Autoload für Musik und Geräusche
 │   │   ├── ink_grid.gd           # Bemalte Fläche für das Gewicht
 │   │   ├── level_result.gd       # Sternregeln
 │   │   ├── progress.gd           # Beste Sterne und Freischaltung
@@ -86,11 +88,18 @@ BrainItOn/
 │       ├── crate.gd              # Kiste
 │       ├── seesaw.gd             # Wippe
 │       ├── moving_platform.gd    # Bewegliche Plattform
-│       └── block.gd              # Fester Baustein für Level
+│       ├── spinner.gd            # Drehkreuz
+│       ├── wind_zone.gd          # Windbereich
+│       ├── pressure_plate.gd     # Waage, die auf Gewicht reagiert
+│       ├── gate.gd               # Tor, das eine Waage öffnet
+│       ├── impact_sound.gd       # Aufprallgeräusche
+│       ├── sketch.gd             # Gemeinsamer Zeichenstil
+│       └── block.gd              # Fester Baustein: normal, Eis oder Trampolin
 ├── tests/
 │   ├── run_tests.gd              # Headless-SceneTree-Testrunner
 │   ├── run_physics_tests.gd      # Physiktests mit simulierten Frames
 │   ├── run_flow_tests.gd         # Ablauf durch Menüs, Spiel und Spielstand
+│   ├── level_solutions.gd        # Eine Drei-Sterne-Lösung pro Level ab Level 6
 │   ├── test_progress.gd          # Unit-Tests für Fortschritt und Spielstand
 │   ├── test_level_result.gd      # Unit-Tests für die Sternregeln
 │   ├── test_ink_grid.gd          # Unit-Tests für die bemalte Fläche
@@ -111,7 +120,7 @@ BrainItOn/
 2. Am Wurzelknoten Aufgabentext, Zeitgrenze und Formengrenze einstellen.
 3. Die Szene in `scenes/main.tscn` am Knoten `Main` in die Liste `levels` eintragen.
 
-Jedes Level braucht die Knoten `Shapes` und `DrawController` sowie mindestens eine `GoalZone`.
+Jedes Level braucht die Knoten `Shapes` und `DrawController` sowie mindestens eine `GoalZone`. Die Physiktests prüfen, dass kein Level sich von selbst löst. Dafür `LEVEL_COUNT` in `tests/run_physics_tests.gd` erhöhen und eine Lösung in `tests/level_solutions.gd` eintragen.
 
 ---
 
@@ -120,6 +129,8 @@ Jedes Level braucht die Knoten `Shapes` und `DrawController` sowie mindestens ei
 Die besten Sterne pro Level liegen in `user://progress.cfg`, unter Windows also in `%APPDATA%\Godot\app_userdata\BrainItOn\`. Zum Zurücksetzen die Datei löschen. Die Einträge heißen wie die Szenendateien der Level, umbenannte Level verlieren daher ihre Sterne.
 
 Es sind immer zwei ungelöste Level offen.
+
+Lautstärke und Vollbild liegen daneben in `settings.cfg`.
 
 ---
 
@@ -130,6 +141,18 @@ godot --headless --path . --script res://tests/run_tests.gd
 godot --headless --path . --fixed-fps 120 --script res://tests/run_physics_tests.gd
 godot --headless --path . --fixed-fps 120 --script res://tests/run_flow_tests.gd
 ```
+
+---
+
+## 🪟 Windows-Version bauen
+
+Einmalig im Editor unter **Editor → Exportvorlagen verwalten** die Vorlagen für Godot 4.8 installieren und `export_presets.cfg.example` als `export_presets.cfg` kopieren. Danach:
+
+```bash
+godot --headless --path . --export-release "Windows Desktop" builds/BrainItOn.exe
+```
+
+Das Ergebnis ist eine einzelne EXE, die ohne Godot läuft. `scripts/release.ps1` baut dieselbe Datei und veröffentlicht sie zusätzlich als Release.
 
 ---
 

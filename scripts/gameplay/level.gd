@@ -27,6 +27,8 @@ func _ready() -> void:
 		if is_ancestor_of(goal):
 			_open_goals += 1
 			(goal as GoalZone).reached.connect(_on_goal_reached)
+	for body: Node in find_children("*", "RigidBody2D", true, false):
+		ImpactSound.attach(body as RigidBody2D)
 
 
 func _physics_process(delta: float) -> void:
@@ -51,7 +53,9 @@ func _on_stroke_finished(pieces: Array[PackedVector2Array]) -> void:
 				is_fill = is_fill or shape.is_filled_by(piece)
 		is_free = is_free and is_fill
 		if joined.is_empty():
-			_shapes.add_child(DrawnShape.create(piece))
+			var shape: DrawnShape = DrawnShape.create(piece)
+			ImpactSound.attach(shape)
+			_shapes.add_child(shape)
 			continue
 		joined.sort_custom(func(a: DrawnShape, b: DrawnShape) -> bool: return a.mass > b.mass)
 		joined[0].add_stroke(piece)
@@ -63,7 +67,10 @@ func _on_stroke_finished(pieces: Array[PackedVector2Array]) -> void:
 
 func _on_goal_reached() -> void:
 	_open_goals -= 1
-	if _open_goals > 0 or _is_completed:
+	if _is_completed:
+		return
+	if _open_goals > 0:
+		SoundBoard.play(&"goal")
 		return
 	_is_completed = true
 	_is_running = false

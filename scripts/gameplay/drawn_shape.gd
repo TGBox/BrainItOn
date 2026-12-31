@@ -8,7 +8,9 @@ const LINE_RADIUS: float = 6.0
 const FILL_MARGIN: float = 10.0
 const MASS_PER_SQUARE_PIXEL: float = 0.00085
 const MIN_MASS: float = 0.2
-const LINE_COLOR: Color = Color(0.16, 0.2, 0.32)
+const LINE_COLOR: Color = Sketch.INK
+const CORE_COLOR: Color = Color(0.33, 0.45, 0.75)
+const CORE_WIDTH: float = 5.0
 const GROUP: StringName = &"drawn_shapes"
 
 var _ink: InkGrid = InkGrid.new()
@@ -76,7 +78,12 @@ func _add_line(points: PackedVector2Array) -> void:
 		# Lines inside an already filled area need no collision shape of their own.
 		if _ink.stamp(PackedVector2Array([points[i - 1], points[i]]), LINE_RADIUS) > 0:
 			_add_capsule(points[i - 1], points[i])
+	# The light cores stay above the dark edges of all lines, so filled areas look like scribbles.
 	add_child(create_line(points, LINE_COLOR))
+	var core: Line2D = create_line(points, CORE_COLOR)
+	core.width = CORE_WIDTH
+	core.z_index = 1
+	add_child(core)
 
 
 func _add_capsule(from: Vector2, to: Vector2) -> void:

@@ -26,12 +26,7 @@ func _ready() -> void:
 func _draw() -> void:
 	var half: Vector2 = size / 2.0
 	draw_rect(Rect2(-half, size), Color(COLOR, 0.12))
-	var offset: float = HATCH_SPACING
-	while offset < size.x + size.y:
-		var from: Vector2 = Vector2(minf(offset, size.x), maxf(offset - size.x, 0.0)) - half
-		var to: Vector2 = Vector2(maxf(offset - size.y, 0.0), minf(offset, size.y)) - half
-		draw_line(from, to, Color(COLOR, 0.3), 2.0)
-		offset += HATCH_SPACING
+	Sketch.draw_hatching(self, Rect2(-half, size), Color(COLOR, 0.3), HATCH_SPACING, 2.0)
 	draw_rect(Rect2(-half, size), Color(COLOR, 0.6), false, 2.0)
 
 

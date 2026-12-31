@@ -1,0 +1,55 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/gameplay/block.gd" id="1_block"]
+[ext_resource type="PackedScene" path="res://scenes/objects/ball.tscn" id="2_ball"]
+[ext_resource type="PackedScene" path="res://scenes/objects/wind_zone.tscn" id="3_wind_zone"]
+[ext_resource type="PackedScene" path="res://scenes/objects/bucket.tscn" id="4_bucket"]
+[ext_resource type="Script" path="res://scripts/gameplay/level.gd" id="5_level"]
+[ext_resource type="Script" path="res://scripts/gameplay/draw_controller.gd" id="6_draw"]
+
+[node name="Level37" type="Node2D"]
+script = ExtResource("5_level")
+task_text = "Der Aufwind trägt den Ball zum hohen Behälter."
+time_limit = 25.0
+max_shapes = 1
+
+[node name="Floor" type="StaticBody2D" parent="."]
+position = Vector2(640, 760)
+script = ExtResource("1_block")
+size = Vector2(1480, 160)
+
+[node name="WallLeft" type="StaticBody2D" parent="."]
+position = Vector2(-50, 260)
+script = ExtResource("1_block")
+size = Vector2(100, 2000)
+
+[node name="WallRight" type="StaticBody2D" parent="."]
+position = Vector2(1330, 260)
+script = ExtResource("1_block")
+size = Vector2(100, 2000)
+
+[node name="Platform" type="StaticBody2D" parent="."]
+position = Vector2(220, 572)
+script = ExtResource("1_block")
+size = Vector2(280, 24)
+
+[node name="Ball" parent="." instance=ExtResource("2_ball")]
+position = Vector2(300, 538)
+
+[node name="WindZone" parent="." instance=ExtResource("3_wind_zone")]
+position = Vector2(460, 420)
+size = Vector2(150, 520)
+force = Vector2(150, -1500)
+
+[node name="Platform2" type="StaticBody2D" parent="."]
+position = Vector2(760, 372)
+script = ExtResource("1_block")
+size = Vector2(170, 24)
+
+[node name="Bucket" parent="." instance=ExtResource("4_bucket")]
+position = Vector2(760, 360)
+
+[node name="Shapes" type="Node2D" parent="."]
+
+[node name="DrawController" type="Node2D" parent="."]
+script = ExtResource("6_draw")

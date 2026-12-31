@@ -1,0 +1,68 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/gameplay/block.gd" id="1_block"]
+[ext_resource type="PackedScene" path="res://scenes/objects/crate.tscn" id="2_crate"]
+[ext_resource type="PackedScene" path="res://scenes/objects/bucket.tscn" id="3_bucket"]
+[ext_resource type="Script" path="res://scripts/gameplay/level.gd" id="4_level"]
+[ext_resource type="Script" path="res://scripts/gameplay/draw_controller.gd" id="5_draw"]
+
+[node name="Level43" type="Node2D"]
+script = ExtResource("4_level")
+task_text = "Überbrücke die Lücke für die rutschende Kiste."
+time_limit = 30.0
+max_shapes = 2
+
+[node name="Floor" type="StaticBody2D" parent="."]
+position = Vector2(640, 760)
+script = ExtResource("1_block")
+size = Vector2(1480, 160)
+
+[node name="WallLeft" type="StaticBody2D" parent="."]
+position = Vector2(-50, 260)
+script = ExtResource("1_block")
+size = Vector2(100, 2000)
+
+[node name="WallRight" type="StaticBody2D" parent="."]
+position = Vector2(1330, 260)
+script = ExtResource("1_block")
+size = Vector2(100, 2000)
+
+[node name="Ice" type="StaticBody2D" parent="."]
+position = Vector2(180, 372)
+script = ExtResource("1_block")
+size = Vector2(240, 24)
+surface = 1
+
+[node name="Platform" type="StaticBody2D" parent="."]
+position = Vector2(320, 390)
+script = ExtResource("1_block")
+size = Vector2(40, 24)
+
+[node name="Crate" parent="." instance=ExtResource("2_crate")]
+position = Vector2(265, 336)
+mass = 0.8
+size = Vector2(48, 48)
+
+[node name="Platform2" type="StaticBody2D" parent="."]
+position = Vector2(560, 540)
+script = ExtResource("1_block")
+size = Vector2(40, 24)
+
+[node name="Ice2" type="StaticBody2D" parent="."]
+position = Vector2(690, 560)
+script = ExtResource("1_block")
+size = Vector2(220, 24)
+surface = 1
+
+[node name="Bucket" parent="." instance=ExtResource("3_bucket")]
+position = Vector2(920, 680)
+
+[node name="GoalZone" parent="Bucket" index="0" node_paths=PackedStringArray("target")]
+target = NodePath("../../Crate")
+
+[node name="Shapes" type="Node2D" parent="."]
+
+[node name="DrawController" type="Node2D" parent="."]
+script = ExtResource("5_draw")
+
+[editable path="Bucket"]
