@@ -1,6 +1,6 @@
 # BrainItOn
 
-![Version](https://img.shields.io/badge/version-1.0.0-blue?style=flat)
+![Version](https://img.shields.io/badge/version-1.1.0-blue?style=flat)
 
 A Godot adaptation of the mobile game Brain it on!
 
@@ -62,7 +62,7 @@ BrainItOn/
 │   ├── game_view.tscn            # Level mit HUD, Pause und Ergebnistafel
 │   ├── ui/                       # Hauptmenü, Levelauswahl und Theme
 │   ├── levels/                   # Ein Level pro Szene
-│   └── objects/                  # Ball, Kiste, Behälter und Berührungsziel
+│   └── objects/                  # Ball, Kiste, Behälter, Ziel, Wippe, bewegliche Plattform
 ├── scripts/
 │   ├── main.gd                   # Wechsel zwischen den Bildschirmen, Speichern
 │   ├── game_view.gd              # Level laden, HUD, Pause, Ergebnis
@@ -84,6 +84,8 @@ BrainItOn/
 │       ├── no_draw_zone.gd       # Verbotszone
 │       ├── ball.gd               # Ball
 │       ├── crate.gd              # Kiste
+│       ├── seesaw.gd             # Wippe
+│       ├── moving_platform.gd    # Bewegliche Plattform
 │       └── block.gd              # Fester Baustein für Level
 ├── tests/
 │   ├── run_tests.gd              # Headless-SceneTree-Testrunner

@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v1.1.0
+
+- 2026-12-31 (fa99bdd): feat: add seesaw, moving platform and two levels
+
 ## SemVer v1.0.0
 
-- 2026-12-31 (3206779): feat: add new levels, main menu and progress
+- 2026-12-31 (4b87470): feat: add new levels, main menu and progress
 
 ## SemVer v0.2.0
 
