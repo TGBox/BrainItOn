@@ -1,0 +1,48 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/gameplay/level.gd" id="1_level"]
+[ext_resource type="Script" path="res://scripts/gameplay/block.gd" id="2_block"]
+[ext_resource type="Script" path="res://scripts/gameplay/draw_controller.gd" id="3_draw"]
+[ext_resource type="Script" path="res://scripts/gameplay/no_draw_zone.gd" id="4_zone"]
+[ext_resource type="PackedScene" path="res://scenes/objects/ball.tscn" id="5_ball"]
+[ext_resource type="PackedScene" path="res://scenes/objects/touch_target.tscn" id="6_target"]
+
+[node name="Level02" type="Node2D"]
+script = ExtResource("1_level")
+task_text = "Lass den Ball das grüne Ziel berühren."
+
+[node name="Floor" type="StaticBody2D" parent="."]
+position = Vector2(640, 760)
+script = ExtResource("2_block")
+size = Vector2(1480, 160)
+
+[node name="WallLeft" type="StaticBody2D" parent="."]
+position = Vector2(-50, 260)
+script = ExtResource("2_block")
+size = Vector2(100, 2000)
+
+[node name="WallRight" type="StaticBody2D" parent="."]
+position = Vector2(1330, 260)
+script = ExtResource("2_block")
+size = Vector2(100, 2000)
+
+[node name="Platform" type="StaticBody2D" parent="."]
+position = Vector2(280, 430)
+script = ExtResource("2_block")
+size = Vector2(280, 24)
+
+[node name="NoDrawZone" type="Area2D" parent="."]
+position = Vector2(330, 310)
+script = ExtResource("4_zone")
+size = Vector2(120, 150)
+
+[node name="TouchTarget" parent="." instance=ExtResource("6_target")]
+position = Vector2(720, 620)
+
+[node name="Ball" parent="." instance=ExtResource("5_ball")]
+position = Vector2(330, 395)
+
+[node name="Shapes" type="Node2D" parent="."]
+
+[node name="DrawController" type="Node2D" parent="."]
+script = ExtResource("3_draw")

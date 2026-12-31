@@ -4,6 +4,8 @@ extends RigidBody2D
 ## Rigid body built from drawn lines; more covered area makes it heavier.
 
 const LINE_RADIUS: float = 6.0
+## How far a filling line may slip over the outline and still be free.
+const FILL_MARGIN: float = 10.0
 const MASS_PER_SQUARE_PIXEL: float = 0.00085
 const MIN_MASS: float = 0.2
 const LINE_COLOR: Color = Color(0.16, 0.2, 0.32)
@@ -44,6 +46,11 @@ static func create_line(points: PackedVector2Array, color: Color) -> Line2D:
 func is_joined_by(points: PackedVector2Array) -> bool:
 	var local_points: PackedVector2Array = global_transform.affine_inverse() * points
 	return _ink.touches(local_points, LINE_RADIUS) or _ink.encloses(local_points[0])
+
+
+## True when the global line only fills or repaints this shape without extending it.
+func is_filled_by(points: PackedVector2Array) -> bool:
+	return _ink.covers(global_transform.affine_inverse() * points, FILL_MARGIN)
 
 
 func add_stroke(points: PackedVector2Array) -> void:

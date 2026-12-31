@@ -3,6 +3,8 @@ extends SceneTree
 ## Headless physics tests that need simulated frames. Run with --fixed-fps 120.
 
 const LEVEL: PackedScene = preload("res://scenes/levels/level_01.tscn")
+const TOUCH_LEVEL: PackedScene = preload("res://scenes/levels/level_02.tscn")
+const PUSH_LEVEL: PackedScene = preload("res://scenes/levels/level_03.tscn")
 
 # Drops onto the left side of the ball and pushes it off the platform.
 const SOLUTION: Array[Vector2] = [Vector2(455.0, 270.0), Vector2(495.0, 330.0)]
@@ -25,6 +27,11 @@ func _run() -> void:
 	await _test_stroke_joins_shapes()
 	await _test_level_waits_without_input()
 	await _test_level_is_solvable()
+	await _test_touch_level_is_solvable()
+	await _test_push_level_needs_a_heavy_shape()
+	await _test_unsolved_levels_stay_open()
+	await _test_no_draw_zone_cuts_line()
+	await _test_only_extending_strokes_count()
 	await _test_many_shapes()
 	print("Ergebnis: %d bestanden, %d fehlgeschlagen" % [_passed, _failed])
 	quit(0 if _failed == 0 else 1)
@@ -44,8 +51,8 @@ func _seconds(duration: float) -> void:
 		await physics_frame
 
 
-func _new_level() -> Level:
-	var level: Level = LEVEL.instantiate() as Level
+func _new_level(scene: PackedScene = LEVEL) -> Level:
+	var level: Level = scene.instantiate() as Level
 	root.add_child(level)
 	await _seconds(0.1)
 	return level
@@ -207,13 +214,69 @@ func _test_level_waits_without_input() -> void:
 	await _free_level(level)
 
 
+## Draws one stroke and returns the result, or null when the level stays unsolved.
+func _solve(scene: PackedScene, points: PackedVector2Array, seconds: float = 12.0) -> LevelResult:
+	var level: Level = await _new_level(scene)
+	var results: Array[LevelResult] = []
+	level.completed.connect(func(result: LevelResult) -> void: results.append(result))
+	if not points.is_empty():
+		_draw(level, points)
+	await _seconds(seconds)
+	await _free_level(level)
+	return results[0] if results.size() == 1 else null
+
+
+func _disc(center: Vector2, radius: float) -> PackedVector2Array:
+	var points: PackedVector2Array = PackedVector2Array()
+	var ring: float = radius
+	while ring > 0.0:
+		points.append_array(_arc(center, ring, 0.0, TAU))
+		ring -= 9.0
+	return points
+
+
 func _test_level_is_solvable() -> void:
+	var result: LevelResult = await _solve(LEVEL, PackedVector2Array(SOLUTION))
+	_check(result != null and result.get_stars() == 3, "Level 1 ist mit drei Sternen lösbar")
+
+
+func _test_touch_level_is_solvable() -> void:
+	var result: LevelResult = await _solve(TOUCH_LEVEL, PackedVector2Array([Vector2(290.0, 70.0), Vector2(350.0, 165.0)]))
+	_check(result != null and result.get_stars() == 3, "Level 2 ist mit drei Sternen lösbar")
+
+
+func _test_push_level_needs_a_heavy_shape() -> void:
+	var result: LevelResult = await _solve(PUSH_LEVEL, _disc(Vector2(350.0, 150.0), 40.0))
+	_check(result != null and result.get_stars() == 3, "Level 3 ist mit drei Sternen lösbar")
+	_check(await _solve(PUSH_LEVEL, _arc(Vector2(350.0, 150.0), 28.0, 0.0, TAU)) == null, "Level 3: ein leerer Ring ist zu leicht")
+
+
+func _test_unsolved_levels_stay_open() -> void:
+	for scene: PackedScene in [LEVEL, TOUCH_LEVEL, PUSH_LEVEL]:
+		_check(await _solve(scene, PackedVector2Array(), 4.0) == null, "%s löst sich nicht von selbst" % scene.resource_path.get_file())
+
+
+func _test_no_draw_zone_cuts_line() -> void:
+	var level: Level = await _new_level(TOUCH_LEVEL)
+	_check(level.elapsed == 0.0, "Zeit steht vor dem ersten Strich")
+	_draw(level, PackedVector2Array([Vector2(200.0, 300.0), Vector2(500.0, 300.0)]))
+	_check(_shapes(level).size() == 2, "Verbotszone schneidet die Linie")
+	_draw(level, PackedVector2Array([Vector2(310.0, 300.0), Vector2(350.0, 320.0)]))
+	_check(_shapes(level).size() == 2 and level.shape_count == 1, "In der Verbotszone entsteht keine Form")
+	await _seconds(1.0)
+	_check(absf(level.elapsed - 1.0) < 0.05, "Zeit läuft ab dem ersten Strich")
+	await _free_level(level)
+
+
+func _test_only_extending_strokes_count() -> void:
 	var level: Level = await _new_level()
-	var result: Array[bool] = [false]
-	level.completed.connect(func() -> void: result[0] = true)
-	_draw(level, PackedVector2Array(SOLUTION))
-	await _seconds(12.0)
-	_check(result[0], "Level 1 ist mit einer Form lösbar")
+	_draw(level, _arc(Vector2(980.0, 610.0), 60.0, 0.0, TAU))
+	await _seconds(2.0)
+	var center: Vector2 = (_shapes(level)[0] as DrawnShape).global_position
+	_draw(level, PackedVector2Array([center + Vector2(-66.0, 0.0), center + Vector2(66.0, 0.0)]))
+	_check(level.shape_count == 1, "Ausfüllen mit kleinem Überstand ist kostenlos")
+	_draw(level, PackedVector2Array([center, center + Vector2(140.0, 0.0)]))
+	_check(level.shape_count == 2 and _shapes(level).size() == 1, "Verlängern zählt als Form")
 	await _free_level(level)
 
 
