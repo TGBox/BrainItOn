@@ -1,0 +1,60 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/gameplay/block.gd" id="1_block"]
+[ext_resource type="PackedScene" path="res://scenes/objects/ball.tscn" id="2_ball"]
+[ext_resource type="PackedScene" path="res://scenes/objects/bucket.tscn" id="3_bucket"]
+[ext_resource type="Script" path="res://scripts/gameplay/no_draw_zone.gd" id="4_zone"]
+[ext_resource type="Script" path="res://scripts/gameplay/level.gd" id="5_level"]
+[ext_resource type="Script" path="res://scripts/gameplay/draw_controller.gd" id="6_draw"]
+
+[node name="Level12" type="Node2D"]
+script = ExtResource("5_level")
+task_text = "Lass den Ball die Treppe hinunter in den Behälter rollen."
+time_limit = 20.0
+max_shapes = 1
+
+[node name="Floor" type="StaticBody2D" parent="."]
+position = Vector2(640, 760)
+script = ExtResource("1_block")
+size = Vector2(1480, 160)
+
+[node name="WallLeft" type="StaticBody2D" parent="."]
+position = Vector2(-50, 260)
+script = ExtResource("1_block")
+size = Vector2(100, 2000)
+
+[node name="WallRight" type="StaticBody2D" parent="."]
+position = Vector2(1330, 260)
+script = ExtResource("1_block")
+size = Vector2(100, 2000)
+
+[node name="Platform" type="StaticBody2D" parent="."]
+position = Vector2(180, 400)
+script = ExtResource("1_block")
+size = Vector2(110, 24)
+
+[node name="Platform2" type="StaticBody2D" parent="."]
+position = Vector2(290, 470)
+script = ExtResource("1_block")
+size = Vector2(110, 24)
+
+[node name="Platform3" type="StaticBody2D" parent="."]
+position = Vector2(400, 540)
+script = ExtResource("1_block")
+size = Vector2(110, 24)
+
+[node name="Ball" parent="." instance=ExtResource("2_ball")]
+position = Vector2(170, 366)
+
+[node name="Bucket" parent="." instance=ExtResource("3_bucket")]
+position = Vector2(560, 680)
+
+[node name="NoDrawZone" type="Area2D" parent="."]
+position = Vector2(170, 250)
+script = ExtResource("4_zone")
+size = Vector2(130, 150)
+
+[node name="Shapes" type="Node2D" parent="."]
+
+[node name="DrawController" type="Node2D" parent="."]
+script = ExtResource("6_draw")

@@ -1,0 +1,77 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/objects/crate.tscn" id="1_crate"]
+[ext_resource type="Script" path="res://scripts/gameplay/goal_zone.gd" id="2_goal"]
+[ext_resource type="Script" path="res://scripts/gameplay/no_draw_zone.gd" id="3_zone"]
+[ext_resource type="Script" path="res://scripts/gameplay/level.gd" id="4_level"]
+[ext_resource type="Script" path="res://scripts/gameplay/block.gd" id="5_block"]
+[ext_resource type="Script" path="res://scripts/gameplay/draw_controller.gd" id="6_draw"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_goal1"]
+size = Vector2(60, 30)
+
+[node name="Level06" type="Node2D"]
+script = ExtResource("4_level")
+task_text = "Wirf die letzte Kiste um."
+time_limit = 20.0
+max_shapes = 1
+
+[node name="Floor" type="StaticBody2D" parent="."]
+position = Vector2(640, 760)
+script = ExtResource("5_block")
+size = Vector2(1480, 160)
+
+[node name="WallLeft" type="StaticBody2D" parent="."]
+position = Vector2(-50, 260)
+script = ExtResource("5_block")
+size = Vector2(100, 2000)
+
+[node name="WallRight" type="StaticBody2D" parent="."]
+position = Vector2(1330, 260)
+script = ExtResource("5_block")
+size = Vector2(100, 2000)
+
+[node name="Crate" parent="." instance=ExtResource("1_crate")]
+position = Vector2(420, 624)
+mass = 0.8
+size = Vector2(26, 112)
+
+[node name="Crate2" parent="." instance=ExtResource("1_crate")]
+position = Vector2(505, 624)
+mass = 0.8
+size = Vector2(26, 112)
+
+[node name="Crate3" parent="." instance=ExtResource("1_crate")]
+position = Vector2(590, 624)
+mass = 0.8
+size = Vector2(26, 112)
+
+[node name="Crate4" parent="." instance=ExtResource("1_crate")]
+position = Vector2(675, 624)
+mass = 0.8
+size = Vector2(26, 112)
+
+[node name="Crate5" parent="." instance=ExtResource("1_crate")]
+position = Vector2(760, 624)
+mass = 0.8
+size = Vector2(26, 112)
+
+[node name="GoalZone" type="Area2D" parent="." node_paths=PackedStringArray("target")]
+position = Vector2(760, 583)
+collision_layer = 0
+script = ExtResource("2_goal")
+mode = 1
+target = NodePath("../Crate5")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="GoalZone"]
+shape = SubResource("RectangleShape2D_goal1")
+
+[node name="NoDrawZone" type="Area2D" parent="."]
+position = Vector2(680, 480)
+script = ExtResource("3_zone")
+size = Vector2(430, 150)
+
+[node name="Shapes" type="Node2D" parent="."]
+
+[node name="DrawController" type="Node2D" parent="."]
+script = ExtResource("6_draw")
